@@ -1,0 +1,14 @@
+InPlaceUnzip v2.1 - Windows Setup Guide
+=======================================
+
+1) RUN IMMEDIATELY (with Python installed):
+   Double-click Launch_InPlaceUnzip_Windows.bat
+
+2) BUILD A STANDALONE InPlaceUnzip.exe ON YOUR PC:
+   Double-click Build_Windows_EXE.bat
+   Output: dist\InPlaceUnzip.exe
+
+3) BUILD InPlaceUnzip.exe IN THE CLOUD (without installing Python):
+   Upload all files in this folder (including .github\workflows\build-windows-exe.yml)
+   to a GitHub repository -> Actions -> "Build InPlaceUnzip Windows EXE" -> Run workflow.
+   Download InPlaceUnzip.exe from the job's Artifacts panel.
