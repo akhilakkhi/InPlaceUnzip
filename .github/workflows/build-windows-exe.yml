@@ -1,0 +1,30 @@
+name: Build InPlaceUnzip Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller and optional drag-and-drop
+        run: python -m pip install --upgrade pyinstaller tkinterdnd2
+
+      - name: Compile standalone InPlaceUnzip.exe
+        run: python -m PyInstaller --onefile --windowed --collect-all tkinterdnd2 --name InPlaceUnzip inplace_unzip.py
+
+      - name: Upload InPlaceUnzip.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: InPlaceUnzip-Windows-EXE
+          path: dist/InPlaceUnzip.exe
